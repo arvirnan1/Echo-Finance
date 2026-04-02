@@ -35,7 +35,7 @@ export default async function GuideDetailPage({ params }: Props) {
     .slice(0, 2);
 
   let chartData: { label: string; value: number; contribution: number; growth: number }[] = [];
-  if (slug === "compound-growth") {
+  if (slug === "savings-habits") {
     const r = calculateSavingsProjection(10000, 500, 7, 20);
     chartData = r.points;
   }
@@ -51,68 +51,45 @@ export default async function GuideDetailPage({ params }: Props) {
   return (
     <>
       <JsonLd data={guideJsonLd} />
-      <section
-        style={{
-          background: "var(--surface-raised)",
-          padding: "56px 24px 48px",
-          borderBottom: "1px solid var(--line)",
-        }}
-      >
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <section className="bg-[color:var(--surface-raised)] pt-16 pb-12 px-6 border-b border-[color:var(--line)]">
+        <div className="max-w-6xl mx-auto">
           <Breadcrumb
             items={[
               { label: "Learn", href: "/learn" },
               { label: guide.category },
             ]}
           />
-          <div className="mb-4 flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-4">
             <CategoryPill>{guide.category}</CategoryPill>
-            <span className="text-[13px]" style={{ color: "var(--muted)" }}>
+            <span className="text-sm font-medium text-[color:var(--muted)]">
               {guide.readTime}
             </span>
           </div>
           <h1
-            className="font-display mb-4"
-            style={{
-              fontSize: "clamp(28px, 4vw, 46px)",
-              lineHeight: 1.1,
-              maxWidth: 720,
-              color: "var(--ink-strong)",
-            }}
+            className="font-display text-[clamp(2.25rem,6vw,3.5rem)] mb-6 text-[color:var(--ink-strong)] leading-[1.1]"
           >
             {guide.title}
           </h1>
-          <p className="text-lg" style={{ color: "var(--muted)", maxWidth: 640, lineHeight: 1.65 }}>
+          <p className="text-xl text-[color:var(--muted-strong)] max-w-2xl leading-relaxed">
             {guide.excerpt}
           </p>
         </div>
       </section>
 
-      <section style={{ background: "var(--surface)", padding: 0 }}>
+      <section className="bg-[color:var(--surface)] p-0">
         <div
-          style={{
-            maxWidth: 1100,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 340px",
-            gap: 0,
-            alignItems: "start",
-          }}
+          className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-0 items-start"
         >
-          <article className="px-6 pt-14 pb-24 pr-14" style={{ maxWidth: 780 }}>
-            <div className="text-lg leading-relaxed" style={{ color: "var(--ink-strong)" }}>
+          <article className="px-6 py-12 lg:pt-14 lg:pb-24 lg:pr-14 max-w-3xl">
+            <div className="text-lg leading-relaxed text-[color:var(--ink-strong)]">
               <p
-                className="text-xl font-semibold leading-relaxed mb-7"
-                style={{ color: "var(--ink)" }}
+                className="text-xl font-semibold leading-relaxed mb-8 text-[color:var(--ink)]"
               >
                 {guide.summary}
               </p>
 
               <div
-                className="mb-12 grid gap-4"
-                style={{
-                  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                }}
+                className="mb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 {guide.keyTakeaways.map((takeaway, i) => (
                   <TakeawayItem key={i} number={i + 1} text={takeaway} />
@@ -120,35 +97,35 @@ export default async function GuideDetailPage({ params }: Props) {
               </div>
 
               {chartData.length > 1 && (
-                <div className="mb-12 overflow-hidden rounded-3xl border border-[color:var(--line)]" style={{ background: "var(--surface)" }}>
-                  <TrendChart data={chartData} />
+                <div className="mb-12">
+                   <TrendChart data={chartData} />
                 </div>
               )}
 
               <div className="mb-14 flex flex-col gap-10">
                 {guide.steps.map((step, i) => (
                   <div key={i}>
-                    <h2 className="text-[22px] font-bold mb-3" style={{ color: "var(--ink-strong)" }}>
+                    <h2 className="text-[22px] font-bold mb-3 text-[color:var(--ink-strong)]">
                       {i + 1}. {step.title}
                     </h2>
-                    <p className="text-base leading-relaxed" style={{ color: "var(--muted-strong)" }}>
+                    <p className="text-base leading-relaxed text-[color:var(--muted-strong)]">
                       {step.body}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-[color:var(--line)] pt-10">
-                <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--ink-strong)" }}>
+              <div className="border-t border-[color:var(--line)] pt-12">
+                <h2 className="text-2xl font-bold mb-8 text-[color:var(--ink-strong)]">
                   Frequently asked
                 </h2>
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-8">
                   {guide.faqs.map((faq, i) => (
                     <div key={i}>
-                      <p className="text-base font-semibold mb-2" style={{ color: "var(--ink)" }}>
+                      <p className="text-base font-semibold mb-2 text-[color:var(--ink)]">
                         {faq.question}
                       </p>
-                      <p className="text-[15px] leading-relaxed" style={{ color: "var(--muted-strong)" }}>
+                      <p className="text-[15px] leading-relaxed text-[color:var(--muted-strong)]">
                         {faq.answer}
                       </p>
                     </div>
@@ -159,8 +136,7 @@ export default async function GuideDetailPage({ params }: Props) {
           </article>
 
           <aside
-            className="sticky top-6 border-l border-[color:var(--line)] px-6 py-14 flex flex-col gap-5"
-            style={{ borderLeft: "1px solid var(--line)" }}
+            className="lg:sticky lg:top-32 lg:border-l border-[color:var(--line)] px-6 py-12 lg:py-14 flex flex-col gap-6"
           >
             <SidebarCard title="Key metrics">
               {guide.metrics.map((m, i) => (
@@ -186,27 +162,12 @@ export default async function GuideDetailPage({ params }: Props) {
       </section>
 
       {relatedGuides.length > 0 && (
-        <section
-          style={{
-            background: "var(--surface-raised)",
-            padding: "48px 24px",
-            borderTop: "1px solid var(--line)",
-          }}
-        >
-          <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-            <p
-              className="mb-5 text-[13px] font-semibold uppercase tracking-[0.08em]"
-              style={{ color: "var(--muted)" }}
-            >
-              More in {guide.category}
+        <section className="bg-[color:var(--surface-raised)] py-20 px-6 border-t border-[color:var(--line)]">
+          <div className="max-w-6xl mx-auto">
+            <p className="mb-6 text-xs font-bold uppercase tracking-[0.15em] text-[color:var(--accent)]">
+              Explore more in {guide.category}
             </p>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-                gap: 20,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {relatedGuides.map((g) => (
                 <GuideCard key={g.slug} guide={g} />
               ))}

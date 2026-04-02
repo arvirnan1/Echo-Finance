@@ -19,24 +19,24 @@ type Segment = {
 
 const chartTones = {
   emerald: {
-    stroke: '#25d3ae',
-    fillStart: 'rgba(37, 211, 174, 0.42)',
-    fillEnd: 'rgba(37, 211, 174, 0.02)',
+    stroke: 'var(--accent)',
+    fillStart: 'rgba(110, 231, 183, 0.2)',
+    fillEnd: 'rgba(110, 231, 183, 0)',
   },
   cyan: {
-    stroke: '#4da7ff',
-    fillStart: 'rgba(77, 167, 255, 0.38)',
-    fillEnd: 'rgba(77, 167, 255, 0.02)',
+    stroke: 'var(--accent-secondary)',
+    fillStart: 'rgba(14, 165, 233, 0.2)',
+    fillEnd: 'rgba(14, 165, 233, 0)',
   },
   amber: {
-    stroke: '#f5b04d',
-    fillStart: 'rgba(245, 176, 77, 0.4)',
-    fillEnd: 'rgba(245, 176, 77, 0.02)',
+    stroke: '#fbbf24',
+    fillStart: 'rgba(251, 191, 36, 0.2)',
+    fillEnd: 'rgba(251, 191, 36, 0)',
   },
   rose: {
-    stroke: '#f43f5e',
-    fillStart: 'rgba(244, 63, 94, 0.35)',
-    fillEnd: 'rgba(244, 63, 94, 0.02)',
+    stroke: '#fb7185',
+    fillStart: 'rgba(251, 113, 133, 0.2)',
+    fillEnd: 'rgba(251, 113, 133, 0)',
   },
 } as const
 
@@ -101,10 +101,11 @@ export function TrendChart({
     ? `${compareLinePath} L ${comparePoints.at(-1)?.x ?? padding} ${height - padding} L ${comparePoints[0]?.x ?? padding} ${height - padding} Z`
     : null
   const compareToneConfig = chartTones['cyan']
+  const strokeColor = 'rgba(255, 255, 255, 0.1)'
 
   return (
-    <div className="overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(242,245,250,0.56))] p-4">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full">
+    <div className="overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] bg-[color:var(--surface-raised)]/30 backdrop-blur-xl p-6 shadow-inner">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-48 w-full overflow-visible">
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor={toneConfig.fillStart} />
@@ -125,7 +126,7 @@ export function TrendChart({
             x2={width - padding}
             y1={padding + (height - padding * 2) * step}
             y2={padding + (height - padding * 2) * step}
-            stroke="rgba(7, 17, 30, 0.08)"
+            stroke={strokeColor}
             strokeDasharray="5 6"
           />
         ))}
@@ -217,14 +218,14 @@ export function SegmentBar({ segments }: { segments: Segment[] }) {
 
       <div className="grid gap-3 sm:grid-cols-3">
         {segments.map((segment) => (
-          <div key={segment.label} className="rounded-[1.15rem] border border-[color:var(--line)] bg-white/50 p-3">
+          <div key={segment.label} className="rounded-[1.15rem] border border-[color:var(--line)] glass-panel bg-[color:var(--panel-soft)] p-4 shadow-sm">
             <div className="flex items-center gap-2">
-              <span className={`h-3 w-3 rounded-full ${segment.toneClass}`} />
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--muted)]">
+              <span className={`h-2.5 w-2.5 rounded-full ${segment.toneClass}`} />
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--muted)]">
                 {segment.label}
               </p>
             </div>
-            <p className="mt-2 text-lg text-[color:var(--ink-strong)]">{segment.value.toLocaleString()}</p>
+            <p className="mt-2 text-xl font-display text-[color:var(--ink-strong)]">{segment.value.toLocaleString()}</p>
           </div>
         ))}
       </div>

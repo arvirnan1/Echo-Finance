@@ -183,18 +183,18 @@ export function EmergencyFundCalculator() {
         style={{
           padding: "24px 28px",
           borderRadius: 16,
-          background:
-            "linear-gradient(135deg, #0c1425 0%, #142030 100%)",
+          background: "var(--panel-soft)",
+          border: "1px solid var(--line-strong)",
           color: "white",
         }}
       >
         <p
           style={{
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 700,
             textTransform: "uppercase",
-            letterSpacing: "0.1em",
-            color: "rgba(255,255,255,0.55)",
+            letterSpacing: "0.15em",
+            color: "var(--accent)",
             marginBottom: 8,
           }}
         >
@@ -202,16 +202,16 @@ export function EmergencyFundCalculator() {
         </p>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
           <span
+            className="font-display"
             style={{
               fontSize: 42,
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
+              color: "var(--ink-strong)",
             }}
           >
             ${formatMoney(result.target)}
           </span>
         </div>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", marginTop: 6 }}>
+        <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 6 }}>
           {formatMoney(essential)}/mo × {coverMonths} mo
         </p>
       </div>
@@ -255,7 +255,7 @@ export function EmergencyFundCalculator() {
               padding: "18px 16px",
               borderRadius: 14,
               border: "1px solid var(--line)",
-              background: "var(--surface)",
+              background: "var(--panel-soft)",
             }}
           >
             <p
@@ -271,10 +271,9 @@ export function EmergencyFundCalculator() {
               {stat.label}
             </p>
             <p
+              className="font-display"
               style={{
                 fontSize: 22,
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
                 color: "var(--ink-strong)",
               }}
             >
@@ -293,7 +292,9 @@ export function EmergencyFundCalculator() {
         <p
           style={{
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.1em",
             color: "var(--muted-strong)",
             marginBottom: 12,
           }}
@@ -303,7 +304,7 @@ export function EmergencyFundCalculator() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
             gap: 12,
           }}
         >
@@ -316,7 +317,7 @@ export function EmergencyFundCalculator() {
                   padding: "14px 14px",
                   borderRadius: 12,
                   border: "1px solid var(--line)",
-                  background: "var(--surface)",
+                  background: "var(--panel-soft)",
                 }}
               >
                 <p
@@ -332,9 +333,9 @@ export function EmergencyFundCalculator() {
                   {s.months} mo
                 </p>
                 <p
+                  className="font-display"
                   style={{
                     fontSize: 18,
-                    fontWeight: 700,
                     color: "var(--ink-strong)",
                     marginBottom: 8,
                   }}
@@ -345,7 +346,7 @@ export function EmergencyFundCalculator() {
                   style={{
                     height: 4,
                     borderRadius: 2,
-                    background: "var(--panel-soft)",
+                    background: "var(--line)",
                     overflow: "hidden",
                   }}
                 >
@@ -354,7 +355,7 @@ export function EmergencyFundCalculator() {
                       height: "100%",
                       width: `${pct}%`,
                       background:
-                        pct >= 100 ? "var(--accent)" : "#06b6d4",
+                        pct >= 100 ? "var(--accent)" : "var(--accent-secondary)",
                       transition: "width 0.3s ease",
                     }}
                   />

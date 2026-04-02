@@ -100,14 +100,8 @@ export default async function ToolDetailPage({ params }: Props) {
 
   return (
     <>
-      <section
-        style={{
-          background: "var(--surface-raised)",
-          padding: "56px 24px 48px",
-          borderBottom: "1px solid var(--line)",
-        }}
-      >
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <section className="bg-[color:var(--surface-raised)] pt-16 pb-14 px-6 border-b border-[color:var(--line)]">
+        <div className="max-w-6xl mx-auto">
           <Breadcrumb
             items={[
               { label: "Tools", href: "/tools" },
@@ -115,40 +109,27 @@ export default async function ToolDetailPage({ params }: Props) {
             ]}
           />
           <h1
-            className="font-display"
-            style={{
-              fontSize: "clamp(28px, 4vw, 44px)",
-              marginBottom: 12,
-              color: "var(--ink-strong)",
-            }}
+            className="font-display text-[clamp(2rem,6vw,2.75rem)] mb-4 text-[color:var(--ink-strong)]"
           >
             {meta.title}
           </h1>
-          <p className="text-lg" style={{ color: "var(--muted)", maxWidth: 580, lineHeight: 1.65 }}>
+          <p className="text-lg text-[color:var(--muted-strong)] max-w-xl leading-relaxed">
             {meta.description}
           </p>
         </div>
       </section>
 
-      <section style={{ background: "var(--surface)", padding: "48px 24px 80px" }}>
+      <section className="bg-[color:var(--surface)] py-12 md:py-16 px-6">
         <div
-          className="tool-detail-grid"
-          style={{
-            maxWidth: 1100,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 340px",
-            gap: 48,
-            alignItems: "start",
-          }}
+          className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 lg:gap-12 items-start"
         >
-          <div className="rounded-3xl border border-[color:var(--line)] p-8">
+          <div className="rounded-3xl border border-[color:var(--line)] p-6 md:p-10 glass-panel shadow-2xl">
             <CalculatorComponent />
           </div>
 
-          <aside className="sticky top-6 flex flex-col gap-5">
+          <aside className="lg:sticky lg:top-32 flex flex-col gap-6">
             <SidebarCard title="Assumptions">
-              <p className="text-sm leading-relaxed" style={{ color: "var(--muted-strong)" }}>
+              <p className="text-sm leading-relaxed text-[color:var(--muted-strong)]">
                 {assumptions[slug]}
               </p>
             </SidebarCard>
@@ -159,16 +140,15 @@ export default async function ToolDetailPage({ params }: Props) {
                   <Link
                     key={guide.slug}
                     href={`/learn/${guide.slug}`}
-                    className="block text-[15px] font-semibold mb-2 hover:opacity-80 transition-opacity"
-                    style={{ color: "var(--ink)" }}
+                    className="block text-[15px] font-semibold mb-2 hover:text-[color:var(--accent)] transition-colors text-[color:var(--ink)]"
                   >
                     {guide.title}
                   </Link>
                 ))}
-                <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
+                <p className="mt-2 text-xs leading-relaxed text-[color:var(--muted)]">
                   {relatedGuides[0].excerpt.slice(0, 100)}...
                 </p>
-                <div className="mt-3">
+                <div className="mt-4">
                   <RelatedLink label="Read guide" href={`/learn/${relatedGuides[0].slug}`} />
                 </div>
               </SidebarCard>

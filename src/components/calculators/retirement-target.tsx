@@ -278,28 +278,28 @@ export function RetirementTargetCalculator() {
         style={{
           padding: "24px 28px",
           borderRadius: 16,
-          background:
-            "linear-gradient(135deg, #0c1425 0%, #142030 100%)",
+          background: "var(--panel-soft)",
+          border: "1px solid var(--line-strong)",
           color: "white",
         }}
       >
         <p
           style={{
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 700,
             textTransform: "uppercase",
-            letterSpacing: "0.1em",
-            color: "rgba(255,255,255,0.55)",
+            letterSpacing: "0.15em",
+            color: "var(--accent)",
             marginBottom: 8,
           }}
         >
           Portfolio target
         </p>
         <span
+          className="font-display"
           style={{
             fontSize: 42,
-            fontWeight: 800,
-            letterSpacing: "-0.04em",
+            color: "var(--ink-strong)",
           }}
         >
           ${formatMoney(result.target)}
@@ -307,7 +307,7 @@ export function RetirementTargetCalculator() {
         <p
           style={{
             fontSize: 13,
-            color: "rgba(255,255,255,0.55)",
+            color: "var(--muted)",
             marginTop: 6,
           }}
         >
@@ -334,7 +334,7 @@ export function RetirementTargetCalculator() {
             status:
               result.projectedBalance >= result.target
                 ? "var(--accent)"
-                : "#f59e0b",
+                : "var(--accent-secondary)",
           },
           {
             label: "Shortfall",
@@ -344,7 +344,7 @@ export function RetirementTargetCalculator() {
               result.gap > 0
                 ? `Need ~$${formatMoney(result.requiredMonthlyContribution)}/mo to close the gap`
                 : "Current pace exceeds target",
-            status: result.gap > 0 ? "#f59e0b" : "var(--accent)",
+            status: result.gap > 0 ? "var(--accent-secondary)" : "var(--accent)",
           },
           {
             label: "Years to retirement",
@@ -362,7 +362,7 @@ export function RetirementTargetCalculator() {
               padding: "18px 16px",
               borderRadius: 14,
               border: "1px solid var(--line)",
-              background: "var(--surface)",
+              background: "var(--panel-soft)",
             }}
           >
             <p
@@ -378,10 +378,9 @@ export function RetirementTargetCalculator() {
               {stat.label}
             </p>
             <p
+              className="font-display"
               style={{
                 fontSize: 22,
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
                 color: stat.status,
               }}
             >
@@ -402,7 +401,7 @@ export function RetirementTargetCalculator() {
             borderRadius: 16,
             border: "1px solid var(--line)",
             overflow: "hidden",
-            background: "var(--surface)",
+            background: "var(--panel-soft)",
           }}
         >
           <TrendChart data={chartData} />

@@ -19,31 +19,28 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <div className="pointer-events-auto mx-auto flex w-full max-w-7xl items-center justify-between rounded-full border border-white/12 bg-[color:var(--nav-bg)] px-4 py-3 shadow-[0_20px_60px_rgba(5,12,24,0.18)] backdrop-blur-xl sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between rounded-[24px] glass-nav px-5 py-4 shadow-[0_20px_40px_rgba(0,0,0,0.5)] border border-[color:var(--line)]">
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-full px-2 py-1 transition-transform duration-300 hover:-translate-y-0.5"
+          className="group flex items-center gap-3 rounded-full px-2 py-1 transition-all duration-300 hover:scale-105"
           onClick={() => setIsOpen(false)}
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-secondary))] shadow-[0_12px_30px_rgba(37,211,174,0.35)]">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[color:var(--accent)] to-[color:var(--accent-secondary)] shadow-[0_0_20px_rgba(110,231,183,0.4)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z" />
               <path d="M12 8v8" />
               <path d="M8 12h8" />
             </svg>
           </span>
           <div className="leading-none">
-            <p className="font-display text-sm uppercase tracking-[0.26em] text-white">
+            <p className="font-display text-[15px] uppercase tracking-[0.2em] text-[color:var(--ink-strong)]">
               {siteName}
-            </p>
-            <p className="mt-1 text-xs text-white/50">
-              Modern money tools and practical guides
             </p>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 lg:flex">
+        <nav className="hidden items-center gap-2 lg:flex backdrop-blur-md rounded-full bg-black/30 p-1.5 border border-white/5">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href)
 
@@ -51,10 +48,10 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                className={`relative rounded-full px-5 py-2 text-[13px] font-bold uppercase tracking-[0.1em] transition-all duration-300 ${
                   active
-                    ? 'bg-white text-[color:var(--ink-strong)] shadow-[0_10px_25px_rgba(5,12,24,0.12)]'
-                    : 'text-[color:var(--muted-strong)] hover:bg-white/10 hover:text-[color:var(--ink)]'
+                    ? 'text-[color:var(--ink-strong)] bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.05)]'
+                    : 'text-[color:var(--muted-strong)] hover:text-[color:var(--ink-strong)] hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -63,18 +60,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <span className="rounded-full border border-[color:var(--line)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-[color:var(--muted)]">
-            No login
-          </span>
-          <Link href="/tools" className="button-primary">
-            Open Tools
+        <div className="hidden items-center gap-4 lg:flex">
+          <Link href="/tools" className="button-primary relative !py-2.5 !px-5 !text-[13px] uppercase tracking-widest !rounded-full">
+            Command Center
           </Link>
         </div>
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/6 text-white transition-colors hover:bg-white/12 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--line)] bg-white/5 text-[color:var(--ink-strong)] transition-colors hover:bg-white/10 lg:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
           aria-label="Toggle navigation"
@@ -102,8 +96,8 @@ export function SiteHeader() {
 
       <div
         id="mobile-nav"
-        className={`pointer-events-auto mx-auto mt-3 w-full max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/12 bg-[color:var(--nav-bg)] shadow-[0_24px_70px_rgba(5,12,24,0.22)] backdrop-blur-xl transition-all duration-300 lg:hidden ${
-          isOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'
+        className={`mx-auto mt-4 w-full max-w-7xl overflow-hidden rounded-[24px] border border-[color:var(--line)] glass-nav shadow-[0_24px_70px_rgba(0,0,0,0.5)] transition-all duration-300 lg:hidden ${
+          isOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
         }`}
       >
         <div className="space-y-2 p-4">
@@ -114,23 +108,19 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
+                className={`flex items-center justify-between rounded-xl px-4 py-4 text-[13px] font-bold uppercase tracking-[0.1em] transition-colors ${
                   active
-                    ? 'bg-white text-[color:var(--ink-strong)]'
-                    : 'bg-white/6 text-[color:var(--muted-strong)] hover:bg-white/10 hover:text-[color:var(--ink)]'
+                    ? 'bg-white/10 text-[color:var(--ink-strong)]'
+                    : 'bg-white/5 text-[color:var(--muted-strong)] hover:bg-white/10 hover:text-[color:var(--ink-strong)]'
                 }`}
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
-                <span className="text-xs uppercase tracking-[0.24em] text-[color:var(--muted)]">
-                  Open
-                </span>
               </Link>
             )
           })}
-
-          <Link href="/tools" className="button-primary mt-2 w-full text-center" onClick={() => setIsOpen(false)}>
-            Open Tools
+          <Link href="/tools" className="button-primary mt-4 w-full text-center block" onClick={() => setIsOpen(false)}>
+            Command Center
           </Link>
         </div>
       </div>

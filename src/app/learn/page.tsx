@@ -29,20 +29,14 @@ export default function LearnPage() {
         description="Each guide is written to be useful, not impressive. Step-by-step explanations, key metrics to track, and relevant calculators linked throughout."
       />
 
-      <section style={{ background: "var(--surface)", padding: "80px 24px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <section className="bg-[color:var(--surface)] py-20 md:py-32 px-6">
+        <div className="max-w-6xl mx-auto">
           <SectionHeading
             eyebrow="Learning Tracks"
             title="Six topics, built for beginners."
             description="Start with whichever topic is most pressing right now. Each track is self-contained."
           />
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-              gap: 20,
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.learningTracks.map((track, i) => (
               <LearningTrackCard
                 key={i}
@@ -58,20 +52,14 @@ export default function LearnPage() {
         </div>
       </section>
 
-      <section style={{ background: "var(--surface-raised)", padding: "80px 24px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <section className="bg-[color:var(--surface-raised)] py-20 md:py-32 px-6 border-y border-[color:var(--line)]">
+        <div className="max-w-6xl mx-auto">
           <SectionHeading
             eyebrow="All Guides"
             title="Read everything."
             description="Six comprehensive guides covering the most important personal finance decisions."
           />
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-              gap: 20,
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.guides.map((guide) => (
               <GuideCard key={guide.slug} guide={guide} />
             ))}
@@ -79,23 +67,17 @@ export default function LearnPage() {
         </div>
       </section>
 
-      <section
-        style={{
-          background: "linear-gradient(160deg, #0c1425 0%, #142030 100%)",
-          padding: "80px 24px",
-        }}
-      >
-        <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
+      <section className="relative py-24 md:py-40 px-6 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--surface-raised)] to-[color:var(--surface)] -z-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(14,165,233,0.1),transparent_50%)] -z-10" />
+        
+        <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2
-            className="font-display mb-5"
-            style={{
-              fontSize: "clamp(28px, 4vw, 42px)",
-              color: "white",
-            }}
+            className="font-display text-[clamp(2.5rem,5vw,3.5rem)] mb-6 text-[color:var(--ink-strong)]"
           >
             Want a framework for decisions?
           </h2>
-          <p className="text-lg leading-relaxed mb-9" style={{ color: "#94a3b8" }}>
+          <p className="text-lg md:text-xl leading-relaxed mb-10 text-[color:var(--muted-strong)]">
             Our playbooks walk through common trade-offs: debt vs. invest, rent vs. buy, and how much
             emergency fund is enough — with no ideological agenda.
           </p>

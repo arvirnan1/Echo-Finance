@@ -209,19 +209,19 @@ export function BudgetSplitCalculator() {
             label: "Needs",
             amount: result.needsAmount,
             share: Number(needs),
-            color: "#10b981",
+            color: "var(--accent)",
           },
           {
             label: "Wants",
             amount: result.wantsAmount,
             share: Number(wants),
-            color: "#06b6d4",
+            color: "var(--accent-secondary)",
           },
           {
             label: "Future",
             amount: result.futureAmount,
             share: Number(future),
-            color: "#0c1425",
+            color: "var(--ink)",
           },
         ].map((bucket) => (
           <div
@@ -230,7 +230,7 @@ export function BudgetSplitCalculator() {
               padding: "20px 18px",
               borderRadius: 14,
               border: "1px solid var(--line)",
-              background: "var(--surface)",
+              background: "var(--panel-soft)",
             }}
           >
             <div
@@ -299,9 +299,9 @@ export function BudgetSplitCalculator() {
         }}
       >
         {[
-          { share: Number(needs), color: "#10b981" },
-          { share: Number(wants), color: "#06b6d4" },
-          { share: Number(future), color: "#0c1425" },
+          { share: Number(needs), color: "var(--accent)" },
+          { share: Number(wants), color: "var(--accent-secondary)" },
+          { share: Number(future), color: "var(--ink)" },
         ].map((bucket, i) => (
           <div
             key={i}
