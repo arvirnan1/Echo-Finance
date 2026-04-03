@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+"use client";
+
 import { siteData } from "@/data/site";
 import { PlaybookPanel } from "@/components/marketing";
 import { JsonLd } from "@/components/json-ld";
 import { HeroSection } from "@/components/ui-components";
-
-export const metadata: Metadata = {
-  title: "Playbooks",
-  description:
-    "Decision frameworks for common personal finance trade-offs: debt vs. invest, rent vs. buy, emergency fund sizing, and more.",
-};
+import { useLanguage } from "@/lib/i18n";
 
 const playbooksJsonLd = {
   "@context": "https://schema.org",
@@ -19,13 +15,15 @@ const playbooksJsonLd = {
 };
 
 export default function PlaybooksPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <JsonLd data={playbooksJsonLd} />
       <HeroSection
-        eyebrow="Playbooks"
-        title="Decisions, not opinions."
-        description="Common trade-offs presented as two coherent positions with their best arguments, watchouts, and next moves. No agenda, no marketing fluff."
+        eyebrow={t('playbooks.hero.eyebrow')}
+        title={t('playbooks.hero.title')}
+        description={t('playbooks.hero.desc')}
       />
 
       <section style={{ background: "var(--surface)", padding: "64px 24px 96px" }}>
@@ -55,8 +53,7 @@ export default function PlaybooksPage() {
             lineHeight: 1.7,
           }}
         >
-          Every playbook reflects a specific decision context. Your situation may require weighting
-          factors differently.
+          {t('playbooks.disclaimer')}
         </p>
       </section>
     </>

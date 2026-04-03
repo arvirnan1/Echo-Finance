@@ -11,6 +11,7 @@ import {
 } from "@/components/marketing";
 import { JsonLd } from "@/components/json-ld";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
 
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -36,9 +37,10 @@ const fadeUpVariant = {
 };
 
 export default function HomePage() {
+  const { t } = useLanguage();
+
   return (
     <>
-      <div className="bg-mesh" />
       <JsonLd data={homeJsonLd} />
 
       {/* HERO SECTION */}
@@ -58,7 +60,7 @@ export default function HomePage() {
             >
               <span className="w-2 h-2 rounded-full bg-[color:var(--accent)] animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-widest text-[color:var(--ink-strong)]">
-                Next-Gen Finance
+                {t('home.hero.badge')}
               </span>
             </motion.div>
 
@@ -70,8 +72,8 @@ export default function HomePage() {
               variants={fadeUpVariant}
               className="text-[clamp(3rem,8vw,5.5rem)] font-display text-[color:var(--ink-strong)] leading-[1.05] tracking-tight mb-8"
             >
-              Master your capital. <br />
-              <span className="text-gradient-accent">Defy gravity.</span>
+              {t('home.hero.title1')} <br />
+              <span className="text-gradient-accent">{t('home.hero.title2')}</span>
             </motion.h1>
 
             <motion.p
@@ -82,7 +84,7 @@ export default function HomePage() {
               variants={fadeUpVariant}
               className="text-lg md:text-xl text-[color:var(--muted-strong)] leading-relaxed mb-12 max-w-xl"
             >
-              Echo Finance delivers aerospace-grade calculators and precision-engineered guides to elevate your financial trajectory. No noise. Just velocity.
+              {t('home.hero.desc')}
             </motion.p>
 
             <motion.div
@@ -94,13 +96,13 @@ export default function HomePage() {
               className="flex flex-wrap gap-4"
             >
               <Link href="/tools" className="button-primary">
-                Engage Systems
+                {t('home.hero.engage')}
                 <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </Link>
               <Link href="/learn" className="button-secondary">
-                View Flight Manuals
+                {t('home.hero.manuals')}
               </Link>
             </motion.div>
           </div>
@@ -113,8 +115,13 @@ export default function HomePage() {
             variants={fadeUpVariant}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-24"
           >
-            {siteData.metrics.map((m) => (
-              <MetricCard key={m.label} {...m} />
+            {siteData.metrics.map((m, i) => (
+              <MetricCard
+                key={m.label}
+                value={t(`metric.${i}.value`)}
+                label={t(`metric.${i}.label`)}
+                detail={t(`metric.${i}.detail`)}
+              />
             ))}
           </motion.div>
         </div>
@@ -130,11 +137,11 @@ export default function HomePage() {
           className="max-w-6xl mx-auto"
         >
           <SectionHeading
-            eyebrow="Instruments"
-            title="Precision Calculators."
-            description="Client-side execution, instant feedback loops, and pure computational power for your exact scenarios."
+            eyebrow={t('home.instruments.eyebrow')}
+            title={t('home.instruments.title')}
+            description={t('home.instruments.desc')}
             actionHref="/tools"
-            actionLabel="Initialize All"
+            actionLabel={t('home.instruments.action')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.calculators.map((calc) => (
@@ -155,11 +162,11 @@ export default function HomePage() {
           className="max-w-6xl mx-auto relative z-10"
         >
           <SectionHeading
-            eyebrow="Intelligence"
-            title="Strategic Frameworks."
-            description="Accelerate your knowledge with structured intelligence briefings detailing fundamental mechanics."
+            eyebrow={t('home.intelligence.eyebrow')}
+            title={t('home.intelligence.title')}
+            description={t('home.intelligence.desc')}
             actionHref="/learn"
-            actionLabel="Access Database"
+            actionLabel={t('home.intelligence.action')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.learningTracks.map((track) => (
@@ -179,11 +186,11 @@ export default function HomePage() {
           className="max-w-6xl mx-auto"
         >
           <SectionHeading
-            eyebrow="Logs"
-            title="Mission Briefings."
-            description="Top-tier operational playbooks for handling debt, maximizing yields, and securing future staging grounds."
+            eyebrow={t('home.logs.eyebrow')}
+            title={t('home.logs.title')}
+            description={t('home.logs.desc')}
             actionHref="/learn"
-            actionLabel="View All Logs"
+            actionLabel={t('home.logs.action')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.guides.slice(0, 3).map((guide) => (
@@ -212,17 +219,17 @@ export default function HomePage() {
           </motion.div>
           
           <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-display text-[color:var(--ink-strong)] leading-tight tracking-tight mb-6">
-            Transparent Architecture.
+            {t('home.methodology.title')}
           </h2>
           <p className="text-lg md:text-xl text-[color:var(--muted-strong)] leading-relaxed mb-10">
-            Open-source assumptions, explicit playbooks, and structural integrity built into every calculation. We do not obscurate the math.
+            {t('home.methodology.desc')}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/playbooks" className="button-primary">
-              Core Directives
+              {t('home.methodology.coreDirectives')}
             </Link>
             <Link href="/methodology" className="button-secondary">
-              Review Specs
+              {t('home.methodology.reviewSpecs')}
             </Link>
           </div>
         </div>

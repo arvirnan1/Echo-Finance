@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import { siteData } from "@/data/site";
 import { SectionHeading, LearningTrackCard, GuideCard } from "@/components/marketing";
 import { JsonLd } from "@/components/json-ld";
 import { HeroSection } from "@/components/ui-components";
-
-export const metadata: Metadata = {
-  title: "Learn",
-  description:
-    "Structured guides and learning tracks covering budgeting, emergency funds, debt payoff, investing basics, retirement planning, and annual money resets.",
-};
+import { useLanguage } from "@/lib/i18n";
 
 const learnJsonLd = {
   "@context": "https://schema.org",
@@ -20,32 +16,29 @@ const learnJsonLd = {
 };
 
 export default function LearnPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <JsonLd data={learnJsonLd} />
       <HeroSection
-        eyebrow="Learn"
-        title="Finance without the noise."
-        description="Each guide is written to be useful, not impressive. Step-by-step explanations, key metrics to track, and relevant calculators linked throughout."
+        eyebrow={t('learn.hero.eyebrow')}
+        title={t('learn.hero.title')}
+        description={t('learn.hero.desc')}
       />
 
       <section className="bg-[color:var(--surface)] py-20 md:py-32 px-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
-            eyebrow="Learning Tracks"
-            title="Six topics, built for beginners."
-            description="Start with whichever topic is most pressing right now. Each track is self-contained."
+            eyebrow={t('learn.tracks.eyebrow')}
+            title={t('learn.tracks.title')}
+            description={t('learn.tracks.desc')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-            {siteData.learningTracks.map((track, i) => (
+            {siteData.learningTracks.map((track) => (
               <LearningTrackCard
-                key={i}
-                track={{
-                  ...track,
-                  title: siteData.guides[i]?.category
-                    ? `${siteData.guides[i].category} · ${track.title}`
-                    : track.title,
-                }}
+                key={track.slug}
+                track={track}
               />
             ))}
           </div>
@@ -55,9 +48,9 @@ export default function LearnPage() {
       <section className="bg-[color:var(--surface-raised)] py-20 md:py-32 px-6 border-y border-[color:var(--line)]">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
-            eyebrow="All Guides"
-            title="Read everything."
-            description="Six comprehensive guides covering the most important personal finance decisions."
+            eyebrow={t('learn.guides.eyebrow')}
+            title={t('learn.guides.title')}
+            description={t('learn.guides.desc')}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {siteData.guides.map((guide) => (
@@ -75,14 +68,13 @@ export default function LearnPage() {
           <h2
             className="font-display text-[clamp(2.5rem,5vw,3.5rem)] mb-6 text-[color:var(--ink-strong)]"
           >
-            Want a framework for decisions?
+            {t('learn.cta.title')}
           </h2>
           <p className="text-lg md:text-xl leading-relaxed mb-10 text-[color:var(--muted-strong)]">
-            Our playbooks walk through common trade-offs: debt vs. invest, rent vs. buy, and how much
-            emergency fund is enough — with no ideological agenda.
+            {t('learn.cta.desc')}
           </p>
           <Link href="/playbooks" className="button-primary">
-            Browse Playbooks
+            {t('learn.cta.button')}
           </Link>
         </div>
       </section>

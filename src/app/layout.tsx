@@ -78,6 +78,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
+        <div className="bg-mesh" />
         <LanguageProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>

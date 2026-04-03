@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import { calculatorPreviews } from "@/data/site";
 import { ToolPreviewCard } from "@/components/marketing";
 import { JsonLd } from "@/components/json-ld";
 import { HeroSection } from "@/components/ui-components";
-
-export const metadata: Metadata = {
-  title: "Tools",
-  description:
-    "Free personal finance calculators: budget split, emergency fund, savings growth, debt payoff, retirement target, and loan payment. Run entirely in your browser.",
-};
+import { useLanguage } from "@/lib/i18n";
 
 const toolsJsonLd = {
   "@context": "https://schema.org",
@@ -20,13 +16,15 @@ const toolsJsonLd = {
 };
 
 export default function ToolsPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <JsonLd data={toolsJsonLd} />
       <HeroSection
-        eyebrow="Calculators"
-        title="Do the math."
-        description="Six calculators covering the most common personal finance decisions. All run client-side — your numbers never leave your browser."
+        eyebrow={t('tools.hero.eyebrow')}
+        title={t('tools.hero.title')}
+        description={t('tools.hero.desc')}
       />
 
       <section style={{ background: "var(--surface)", padding: "64px 24px 96px" }}>
@@ -64,14 +62,14 @@ export default function ToolsPage() {
           }}
         >
           <p style={{ fontSize: 15, color: "var(--muted)" }}>
-            Want to understand the formulas?
+            {t('tools.formulas')}
           </p>
           <Link
             href="/methodology"
             className="text-sm font-semibold transition-opacity hover:opacity-80"
             style={{ color: "var(--accent)" }}
           >
-            Read our methodology →
+            {t('tools.methodology')}
           </Link>
         </div>
       </section>

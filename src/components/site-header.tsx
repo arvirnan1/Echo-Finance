@@ -18,7 +18,7 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, t } = useLanguage()
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-6 sm:px-6">
@@ -56,7 +56,7 @@ export function SiteHeader() {
                     : 'text-[color:var(--muted-strong)] hover:text-[color:var(--ink-strong)] hover:bg-white/5'
                 }`}
               >
-                {item.label}
+                {t(`nav.${item.label.toLowerCase()}`)}
               </Link>
             )
           })}
@@ -71,7 +71,7 @@ export function SiteHeader() {
             {language === 'en' ? 'ID' : 'EN'}
           </button>
           <Link href="/tools" className="button-primary relative !py-2.5 !px-5 !text-[13px] uppercase tracking-widest !rounded-full">
-            Command Center
+            {t('commandCenter')}
           </Link>
         </div>
 
@@ -124,12 +124,12 @@ export function SiteHeader() {
                 }`}
                 onClick={() => setIsOpen(false)}
               >
-                {item.label}
+                {t(`nav.${item.label.toLowerCase()}`)}
               </Link>
             )
           })}
           <Link href="/tools" className="button-primary mt-4 w-full text-center block" onClick={() => setIsOpen(false)}>
-            Command Center
+            {t('commandCenter')}
           </Link>
           <button
             type="button"

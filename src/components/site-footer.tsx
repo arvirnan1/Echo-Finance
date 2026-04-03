@@ -1,8 +1,13 @@
+'use client'
+
 import Link from 'next/link'
 
 import { navItems, siteName } from '@/data/site'
+import { useLanguage } from '@/lib/i18n'
 
 export function SiteFooter() {
+  const { t } = useLanguage()
+
   return (
     <footer className="relative border-t border-[color:var(--line)] bg-[color:var(--surface-raised)] px-6 py-20 text-[color:var(--footer-ink)] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.05),transparent_50%)] pointer-events-none" />
@@ -22,25 +27,25 @@ export function SiteFooter() {
                 {siteName}
               </p>
               <p className="text-sm text-[color:var(--muted-strong)] mt-1">
-                Aerospace-grade financial instruments.
+                {t('footer.tagline')}
               </p>
             </div>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[color:var(--muted-strong)]">
-            Echo Finance provides computational scenarios and high-fidelity frameworks. Not financial advice. Execute at your own trajectory.
+            {t('footer.disclaimer')}
           </p>
 
           <div className="flex flex-wrap gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--muted)]">
-            <span className="glass-panel px-3 py-1.5 rounded-full">Client Security</span>
-            <span className="glass-panel px-3 py-1.5 rounded-full">Zero Latency</span>
-            <span className="glass-panel px-3 py-1.5 rounded-full">Open Variables</span>
+            <span className="glass-panel px-3 py-1.5 rounded-full">{t('footer.clientSecurity')}</span>
+            <span className="glass-panel px-3 py-1.5 rounded-full">{t('footer.zeroLatency')}</span>
+            <span className="glass-panel px-3 py-1.5 rounded-full">{t('footer.openVariables')}</span>
           </div>
         </div>
 
         <div>
           <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-[color:var(--accent-secondary)]">
-            Coordinates
+            {t('footer.coordinates')}
           </p>
           <div className="space-y-4">
             {navItems.map((item) => (
@@ -49,7 +54,7 @@ export function SiteFooter() {
                 href={item.href}
                 className="block text-[15px] font-medium text-[color:var(--muted-strong)] transition-colors hover:text-[color:var(--ink-strong)] hover:translate-x-1 duration-300 transform"
               >
-                {item.label}
+                {t(`nav.${item.label.toLowerCase()}`)}
               </Link>
             ))}
           </div>
@@ -57,28 +62,28 @@ export function SiteFooter() {
 
         <div>
           <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-[color:var(--accent-secondary)]">
-            System Specs
+            {t('footer.systemSpecs')}
           </p>
           <div className="space-y-4 text-[14px] leading-relaxed text-[color:var(--muted-strong)]">
             <p className="flex items-start gap-2">
               <span className="text-[color:var(--line-strong)] mt-0.5">•</span>
-              Zero server-side data collection.
+              {t('footer.spec1')}
             </p>
             <p className="flex items-start gap-2">
               <span className="text-[color:var(--line-strong)] mt-0.5">•</span>
-              Transparent mathematical formulas.
+              {t('footer.spec2')}
             </p>
             <p className="flex items-start gap-2">
               <span className="text-[color:var(--line-strong)] mt-0.5">•</span>
-              Playbooks structured for direct action.
+              {t('footer.spec3')}
             </p>
           </div>
         </div>
       </div>
 
       <div className="mx-auto mt-16 flex w-full max-w-7xl flex-col gap-4 border-t border-[color:var(--line)] pt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--muted)] sm:flex-row sm:items-center sm:justify-between relative z-10">
-        <span>© {new Date().getFullYear()} {siteName} Systems</span>
-        <span>All Systems Operational</span>
+        <span>© {new Date().getFullYear()} {siteName} {t('footer.systems')}</span>
+        <span>{t('footer.operational')}</span>
       </div>
     </footer>
   )

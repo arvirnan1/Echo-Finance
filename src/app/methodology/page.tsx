@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+"use client";
+
 import { siteData } from "@/data/site";
 import { SectionHeading, PrincipleCard } from "@/components/marketing";
 import { JsonLd } from "@/components/json-ld";
 import { HeroSection } from "@/components/ui-components";
-
-export const metadata: Metadata = {
-  title: "Methodology",
-  description:
-    "How Echo Finance tools work: transparent formulas, visible assumptions, and the core principles behind every recommendation.",
-};
+import { useLanguage } from "@/lib/i18n";
 
 const methodologyJsonLd = {
   "@context": "https://schema.org",
@@ -20,21 +16,23 @@ const methodologyJsonLd = {
 };
 
 export default function MethodologyPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <JsonLd data={methodologyJsonLd} />
       <HeroSection
-        eyebrow="Methodology"
-        title="How our tools work."
-        description="Every calculator shows its assumptions, every result can be verified, and every guide links back to the underlying math. No black boxes."
+        eyebrow={t('methodology.hero.eyebrow')}
+        title={t('methodology.hero.title')}
+        description={t('methodology.hero.desc')}
       />
 
       <section style={{ background: "var(--surface)", padding: "80px 24px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <SectionHeading
-            eyebrow="Core Principles"
-            title="Built on four ideas."
-            description="These principles shape every feature we build and every sentence we write."
+            eyebrow={t('methodology.principles.eyebrow')}
+            title={t('methodology.principles.title')}
+            description={t('methodology.principles.desc')}
           />
           <div
             style={{
@@ -44,7 +42,7 @@ export default function MethodologyPage() {
             }}
           >
             {siteData.methodologyPrinciples.map((p, i) => (
-              <PrincipleCard key={i} principle={p} />
+              <PrincipleCard key={i} principle={p} index={i} />
             ))}
           </div>
         </div>
@@ -53,9 +51,9 @@ export default function MethodologyPage() {
       <section style={{ background: "var(--surface-raised)", padding: "80px 24px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <SectionHeading
-            eyebrow="Calculator Assumptions"
-            title="What each tool assumes."
-            description="Every calculator is honest about what it does and does not account for."
+            eyebrow={t('methodology.assumptions.eyebrow')}
+            title={t('methodology.assumptions.title')}
+            description={t('methodology.assumptions.desc')}
           />
           <div
             className="mt-8 overflow-hidden rounded-2xl border border-[color:var(--line)]"
@@ -68,13 +66,13 @@ export default function MethodologyPage() {
                     className="px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.1em]"
                     style={{ color: "var(--muted)" }}
                   >
-                    Tool
+                    {t('methodology.table.tool')}
                   </th>
                   <th
                     className="px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.1em]"
                     style={{ color: "var(--muted)" }}
                   >
-                    Key assumption
+                    {t('methodology.table.assumption')}
                   </th>
                 </tr>
               </thead>
@@ -82,10 +80,10 @@ export default function MethodologyPage() {
                 {siteData.assumptionRows.map((row, i) => (
                   <tr key={i} style={{ borderBottom: i < siteData.assumptionRows.length - 1 ? "1px solid var(--line)" : undefined }}>
                     <td className="px-5 py-4 text-sm font-semibold" style={{ color: "var(--ink)" }}>
-                      {row.tool}
+                      {t(`assumption.${row.toolId}.tool`)}
                     </td>
                     <td className="px-5 py-4 text-sm leading-relaxed" style={{ color: "var(--muted-strong)" }}>
-                      {row.assumption}
+                      {t(`assumption.${row.toolId}.assumption`)}
                     </td>
                   </tr>
                 ))}
@@ -97,11 +95,11 @@ export default function MethodologyPage() {
 
       <HeroSection
         background="gradient"
-        title="Not financial advice."
-        description="Echo Finance is an educational decision-support tool. The calculators and guides help you understand the math and structure your thinking — they do not account for your full financial picture, tax situation, or personal goals. For advice specific to your circumstances, consult a licensed financial professional."
+        title={t('methodology.disclaimer.title')}
+        description={t('methodology.disclaimer.desc')}
       >
         <p className="mt-6 text-[13px]" style={{ color: "#64748b" }}>
-          All calculations run entirely in your browser. No data is stored or transmitted.
+          {t('methodology.disclaimer.note')}
         </p>
       </HeroSection>
     </>
