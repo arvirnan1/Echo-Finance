@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
 import { navItems, siteName } from '@/data/site'
+import { useLanguage } from '@/lib/i18n'
 
 function isActive(pathname: string, href: string) {
   if (href === '/') {
@@ -17,6 +18,7 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
+  const { language, setLanguage } = useLanguage()
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-6 sm:px-6">
@@ -61,6 +63,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
+            className="rounded-full border border-[color:var(--line)] bg-white/5 px-3 py-2 text-[12px] font-bold uppercase tracking-wider text-[color:var(--ink-strong)] transition-colors hover:bg-white/10"
+          >
+            {language === 'en' ? 'ID' : 'EN'}
+          </button>
           <Link href="/tools" className="button-primary relative !py-2.5 !px-5 !text-[13px] uppercase tracking-widest !rounded-full">
             Command Center
           </Link>
@@ -122,6 +131,16 @@ export function SiteHeader() {
           <Link href="/tools" className="button-primary mt-4 w-full text-center block" onClick={() => setIsOpen(false)}>
             Command Center
           </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setLanguage(language === 'en' ? 'id' : 'en')
+              setIsOpen(false)
+            }}
+            className="mt-2 w-full rounded-xl border border-[color:var(--line)] bg-white/5 px-4 py-4 text-[13px] font-bold uppercase tracking-wider text-[color:var(--ink-strong)] transition-colors hover:bg-white/10"
+          >
+            {language === 'en' ? 'Switch to Bahasa Indonesia' : 'Ganti ke English'}
+          </button>
         </div>
       </div>
     </header>

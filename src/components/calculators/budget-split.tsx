@@ -5,12 +5,14 @@ import {
   calculateBudgetSplit,
   formatMoney,
 } from "@/lib/finance";
+import { useCurrency } from "@/lib/i18n";
 
 export function BudgetSplitCalculator() {
   const [income, setIncome] = useState<string>("5000");
   const [needs, setNeeds] = useState<string>("50");
   const [wants, setWants] = useState<string>("30");
   const [future, setFuture] = useState<string>("20");
+  const currency = useCurrency();
 
   const monthlyIncome = Number(income) || 0;
   const result = calculateBudgetSplit(monthlyIncome, Number(needs), Number(wants), Number(future));
@@ -49,7 +51,7 @@ export function BudgetSplitCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="income"
@@ -280,7 +282,7 @@ export function BudgetSplitCalculator() {
                 color: "var(--ink-strong)",
               }}
             >
-              ${formatMoney(bucket.amount)}
+              {currency}{formatMoney(bucket.amount)}
             </p>
             <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>
               per month

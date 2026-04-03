@@ -7,12 +7,14 @@ import {
   formatDuration,
 } from "@/lib/finance";
 import { TrendChart } from "@/components/charts";
+import { useCurrency } from "@/lib/i18n";
 
 export function DebtPayoffCalculator() {
   const [balance, setBalance] = useState<string>("12000");
   const [rate, setRate] = useState<string>("18.99");
   const [payment, setPayment] = useState<string>("300");
   const [extra, setExtra] = useState<string>("100");
+  const currency = useCurrency();
 
   const debtBalance = Number(balance) || 0;
   const annualRate = Number(rate) || 0;
@@ -70,7 +72,7 @@ export function DebtPayoffCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="balance"
@@ -142,7 +144,7 @@ export function DebtPayoffCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="payment"
@@ -178,7 +180,7 @@ export function DebtPayoffCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="extra"
@@ -204,7 +206,7 @@ export function DebtPayoffCalculator() {
           }}
         >
           {baseline.payoffLabel === "Payment too low"
-            ? `Your payment of $${formatMoney(monthlyPayment)}/mo doesn't cover monthly interest (~${
+            ? `Your payment of ${currency}${formatMoney(monthlyPayment)}/mo doesn't cover monthly interest (~${currency}${
                 baseline.firstMonthInterest > 0
                   ? formatMoney(baseline.firstMonthInterest)
                   : "0"
@@ -265,7 +267,7 @@ export function DebtPayoffCalculator() {
             <div>
               <p style={{ fontSize: 11, color: "var(--muted)" }}>Total interest</p>
               <p style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>
-                {baseline.isViable ? `$${formatMoney(baseline.totalInterest)}` : "—"}
+                {baseline.isViable ? `${currency}${formatMoney(baseline.totalInterest)}` : "—"}
               </p>
             </div>
             <div>
@@ -296,7 +298,7 @@ export function DebtPayoffCalculator() {
               marginBottom: 8,
             }}
           >
-            With +${formatMoney(extraPayment)}/mo extra
+            With +${currency}{formatMoney(extraPayment)}/mo extra
           </p>
           <p
             style={{
@@ -332,8 +334,7 @@ export function DebtPayoffCalculator() {
                     color: "var(--accent)",
                   }}
                 >
-                  -$
-                  {formatMoney(
+                  -{currency}{formatMoney(
                     Math.max(baseline.totalInterest - accelerated.totalInterest, 0),
                   )}
                 </p>

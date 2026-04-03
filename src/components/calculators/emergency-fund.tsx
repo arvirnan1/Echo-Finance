@@ -5,12 +5,14 @@ import {
   calculateEmergencyFund,
   formatMoney,
 } from "@/lib/finance";
+import { useCurrency } from "@/lib/i18n";
 
 export function EmergencyFundCalculator() {
   const [spend, setSpend] = useState<string>("3500");
   const [months, setMonths] = useState<string>("6");
   const [current, setCurrent] = useState<string>("2000");
   const [monthly, setMonthly] = useState<string>("400");
+  const currency = useCurrency();
 
   const essential = Number(spend) || 0;
   const coverMonths = Number(months) || 6;
@@ -58,7 +60,7 @@ export function EmergencyFundCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="spend"
@@ -130,7 +132,7 @@ export function EmergencyFundCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="current"
@@ -166,7 +168,7 @@ export function EmergencyFundCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="monthly"
@@ -208,7 +210,7 @@ export function EmergencyFundCalculator() {
               color: "var(--ink-strong)",
             }}
           >
-            ${formatMoney(result.target)}
+            {currency}{formatMoney(result.target)}
           </span>
         </div>
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 6 }}>
@@ -227,11 +229,11 @@ export function EmergencyFundCalculator() {
           {
             label: "Current runway",
             value: `${result.currentRunway.toFixed(1)} mo`,
-            detail: `$${formatMoney(currentSavings)} saved`,
+            detail: `${currency}${formatMoney(currentSavings)} saved`,
           },
           {
             label: "Gap to target",
-            value: result.gap > 0 ? `$${formatMoney(result.gap)}` : "Funded",
+            value: result.gap > 0 ? `${currency}${formatMoney(result.gap)}` : "Funded",
             detail:
               result.gap > 0
                 ? `${Math.ceil(result.gap / Math.max(monthlyContribution, 1))} mo at current pace`
@@ -340,7 +342,7 @@ export function EmergencyFundCalculator() {
                     marginBottom: 8,
                   }}
                 >
-                  ${formatMoney(s.target)}
+                  {currency}{formatMoney(s.target)}
                 </p>
                 <div
                   style={{

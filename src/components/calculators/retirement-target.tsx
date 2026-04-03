@@ -8,6 +8,7 @@ import {
   formatDuration,
 } from "@/lib/finance";
 import { TrendChart } from "@/components/charts";
+import { useCurrency } from "@/lib/i18n";
 
 export function RetirementTargetCalculator() {
   const [currentAge, setCurrentAge] = useState<string>("30");
@@ -17,6 +18,7 @@ export function RetirementTargetCalculator() {
   const [returnRate, setReturnRate] = useState<string>("7");
   const [spending, setSpending] = useState<string>("60000");
   const [withdrawalRate, setWithdrawalRate] = useState<string>("4");
+  const currency = useCurrency();
 
   const age = Number(currentAge) || 30;
   const retireAge = Number(retirementAge) || 65;
@@ -117,7 +119,7 @@ export function RetirementTargetCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="currentSavings"
@@ -153,7 +155,7 @@ export function RetirementTargetCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="monthlyContribution"
@@ -225,7 +227,7 @@ export function RetirementTargetCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="spending"
@@ -302,7 +304,7 @@ export function RetirementTargetCalculator() {
             color: "var(--ink-strong)",
           }}
         >
-          ${formatMoney(result.target)}
+          {currency}{formatMoney(result.target)}
         </span>
         <p
           style={{
@@ -312,7 +314,7 @@ export function RetirementTargetCalculator() {
           }}
         >
           Based on {formatPercent(withdrawal)} withdrawal rate on{" "}
-          ${formatMoney(desiredSpending)}/yr lifestyle
+          {currency}{formatMoney(desiredSpending)}/yr lifestyle
         </p>
       </div>
 
@@ -326,7 +328,7 @@ export function RetirementTargetCalculator() {
         {[
           {
             label: "Projected balance",
-            value: `$${formatMoney(result.projectedBalance)}`,
+            value: `${currency}${formatMoney(result.projectedBalance)}`,
             detail:
               result.projectedBalance >= result.target
                 ? "On track"
@@ -339,10 +341,10 @@ export function RetirementTargetCalculator() {
           {
             label: "Shortfall",
             value:
-              result.gap > 0 ? `$${formatMoney(result.gap)}` : "Fully funded",
+              result.gap > 0 ? `${currency}${formatMoney(result.gap)}` : "Fully funded",
             detail:
               result.gap > 0
-                ? `Need ~$${formatMoney(result.requiredMonthlyContribution)}/mo to close the gap`
+                ? `Need ~${currency}${formatMoney(result.requiredMonthlyContribution)}/mo to close the gap`
                 : "Current pace exceeds target",
             status: result.gap > 0 ? "var(--accent-secondary)" : "var(--accent)",
           },

@@ -7,12 +7,14 @@ import {
   formatPercent,
 } from "@/lib/finance";
 import { TrendChart } from "@/components/charts";
+import { useCurrency } from "@/lib/i18n";
 
 export function SavingsGrowthCalculator() {
   const [initial, setInitial] = useState<string>("5000");
   const [monthly, setMonthly] = useState<string>("500");
   const [returnRate, setReturnRate] = useState<string>("7");
   const [years, setYears] = useState<string>("20");
+  const currency = useCurrency();
 
   const initialBalance = Number(initial) || 0;
   const monthlyContribution = Number(monthly) || 0;
@@ -67,7 +69,7 @@ export function SavingsGrowthCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="initial"
@@ -103,7 +105,7 @@ export function SavingsGrowthCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="monthly"
@@ -216,7 +218,7 @@ export function SavingsGrowthCalculator() {
             letterSpacing: "-0.04em",
           }}
         >
-          ${formatMoney(result.futureValue)}
+          {currency}{formatMoney(result.futureValue)}
         </span>
       </div>
 
@@ -243,12 +245,12 @@ export function SavingsGrowthCalculator() {
         {[
           {
             label: "Total contributions",
-            value: `$${formatMoney(result.contributionTotal)}`,
-            detail: `$${formatMoney(monthlyContribution)}/mo × ${numYears * 12} mo`,
+            value: `${currency}${formatMoney(result.contributionTotal)}`,
+            detail: `${currency}${formatMoney(monthlyContribution)}/mo × ${numYears * 12} mo`,
           },
           {
             label: "Investment growth",
-            value: `$${formatMoney(result.growthTotal)}`,
+            value: `${currency}${formatMoney(result.growthTotal)}`,
             detail:
               result.contributionTotal > 0
                 ? `${formatPercent((result.growthTotal / result.contributionTotal) * 100)} of total`

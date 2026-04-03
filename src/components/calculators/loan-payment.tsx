@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { calculateLoanPayment, formatMoney, formatPercent } from "@/lib/finance";
+import { useCurrency } from "@/lib/i18n";
 
 export function LoanPaymentCalculator() {
   const [principal, setPrincipal] = useState<string>("35000");
   const [rate, setRate] = useState<string>("6.5");
   const [term, setTerm] = useState<string>("5");
   const [downPayment, setDownPayment] = useState<string>("0");
+  const currency = useCurrency();
 
   const loanPrincipal = Number(principal) || 0;
   const annualRate = Number(rate) || 0;
@@ -50,7 +52,7 @@ export function LoanPaymentCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="principal"
@@ -158,7 +160,7 @@ export function LoanPaymentCalculator() {
                 pointerEvents: "none",
               }}
             >
-              $
+              {currency}
             </span>
             <input
               id="downPayment"
@@ -199,7 +201,7 @@ export function LoanPaymentCalculator() {
             color: "var(--ink-strong)",
           }}
         >
-          ${formatMoney(result.monthlyPayment)}
+{currency}{formatMoney(result.monthlyPayment)}
         </span>
         <p
           style={{
@@ -222,15 +224,15 @@ export function LoanPaymentCalculator() {
         {[
           {
             label: "Financed amount",
-            value: `$${formatMoney(result.financedAmount)}`,
+            value: `${currency}${formatMoney(result.financedAmount)}`,
             detail:
               Number(downPayment) > 0
-                ? `$${formatMoney(Number(principal))} - $${formatMoney(Number(downPayment))} down`
+                ? `${currency}${formatMoney(Number(principal))} - ${currency}${formatMoney(Number(downPayment))} down`
                 : "No down payment",
           },
           {
             label: "Total interest",
-            value: `$${formatMoney(result.totalInterest)}`,
+            value: `${currency}${formatMoney(result.totalInterest)}`,
             detail:
               result.totalInterest > 0
                 ? `${((result.totalInterest / result.financedAmount) * 100).toFixed(1)}% of financed amount`
@@ -238,12 +240,12 @@ export function LoanPaymentCalculator() {
           },
           {
             label: "Total paid",
-            value: `$${formatMoney(result.totalPaid)}`,
-            detail: `${termYears} yrs × 12 mo × $${formatMoney(result.monthlyPayment)}`,
+            value: `${currency}${formatMoney(result.totalPaid)}`,
+            detail: `${termYears} yrs × 12 mo × ${currency}${formatMoney(result.monthlyPayment)}`,
           },
           {
             label: "Income needed",
-            value: `$${formatMoney(result.recommendedMonthlyIncome)}`,
+            value: `${currency}${formatMoney(result.recommendedMonthlyIncome)}`,
             detail: "At 28% DTI ratio ( lenders typically allow up to 28-36%)",
           },
         ].map((stat) => (
